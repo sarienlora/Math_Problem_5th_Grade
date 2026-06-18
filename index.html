@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Infinite 5th Grade Math Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f7f0fc 0%, #e9def0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .app-container {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 30px 30px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #2d1b3d;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #5b4270;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 28px;
+            border-bottom: 2px dashed #d4c1db;
+            padding-bottom: 16px;
+        }
+
+        /* Topic Selector */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .topic-btn {
+            background: white;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #2d1b3d;
+            box-shadow: 0 6px 0 #d4c1db, 0 8px 18px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: all 0.07s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            line-height: 1.3;
+        }
+
+        .topic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #c3abc9, 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .topic-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #c3abc9;
+        }
+
+        .topic-btn .emoji-big {
+            font-size: 2rem;
+        }
+
+        .topic-btn.t1 { background: #fce9f2; }
+        .topic-btn.t2 { background: #e0f2fe; }
+        .topic-btn.t3 { background: #d9f2e6; }
+        .topic-btn.t4 { background: #fef3d7; }
+        .topic-btn.t5 { background: #f0e6ff; }
+
+        /* Quiz Area */
+        .quiz-panel {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+
+        .quiz-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2d1b3d;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 60px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .q-counter {
+            font-weight: 700;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+        }
+
+        .score-badge {
+            display: flex;
+            gap: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .score-badge span {
+            background: rgba(255,255,255,0.12);
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 32px;
+            padding: 24px 28px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 6px 16px rgba(0,0,0,0.03);
+            margin-bottom: 24px;
+            border: 1px solid #ede6f0;
+        }
+
+        .q-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e1227;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .opt-btn {
+            background: #f8f4fa;
+            border: 2px solid #e2d7e8;
+            border-radius: 60px;
+            padding: 16px 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e1227;
+            cursor: pointer;
+            transition: all 0.12s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 0 #cdbfd4;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #efe6f2;
+            transform: scale(1.01);
+            border-color: #bca6c7;
+        }
+
+        .opt-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 0px 0 #cdbfd4;
+        }
+
+        .opt-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #cdbfd4;
+        }
+
+        .opt-btn .label {
+            background: #cdbfd4;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .opt-btn.correct {
+            background: #b3e0c0;
+            border-color: #2b7a4b;
+            box-shadow: 0 3px 0 #1f5a37;
+        }
+
+        .opt-btn.correct .label {
+            background: #2b7a4b;
+        }
+
+        .opt-btn.wrong {
+            background: #fccccc;
+            border-color: #b33b3b;
+            box-shadow: 0 3px 0 #7a2626;
+        }
+
+        .opt-btn.wrong .label {
+            background: #b33b3b;
+        }
+
+        .opt-btn.show-correct {
+            background: #b3e0c0;
+            border-color: #2b7a4b;
+        }
+
+        .opt-btn.show-correct .label {
+            background: #2b7a4b;
+        }
+
+        /* Feedback / Explanation */
+        .feedback-box {
+            background: #f3edf7;
+            border-radius: 28px;
+            padding: 18px 24px;
+            margin: 16px 0 22px;
+            border-left: 8px solid #7b5f8f;
+            display: none;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box .fb-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .feedback-box .fb-title .emoji {
+            margin-right: 8px;
+        }
+
+        .feedback-box .fb-explain {
+            color: #2a1b33;
+            font-size: 1rem;
+            line-height: 1.5;
+            background: rgba(255,255,255,0.5);
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .btn-primary {
+            background: #2d1b3d;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 14px 32px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #1b1023;
+            transition: all 0.08s ease;
+            border: 1px solid #4d2e61;
+        }
+
+        .btn-primary:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #1b1023;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #1b1023;
+            pointer-events: none;
+        }
+
+        .btn-secondary {
+            background: #e8dff0;
+            border: none;
+            color: #2d1b3d;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 24px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #c9bcd2;
+            transition: all 0.08s ease;
+        }
+
+        .btn-secondary:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #c9bcd2;
+        }
+
+        .btn-secondary.small {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success {
+            background: #2b7a4b;
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 60px;
+            box-shadow: 0 6px 0 #16522e;
+            cursor: pointer;
+            transition: all 0.08s ease;
+        }
+
+        .btn-success:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #16522e;
+        }
+
+        .flex-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .quiz-complete {
+            text-align: center;
+            padding: 30px 10px 10px;
+        }
+
+        .quiz-complete h2 {
+            font-size: 2.2rem;
+            color: #2d1b3d;
+        }
+
+        .quiz-complete .final-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: #2d1b3d;
+            color: white;
+            display: inline-block;
+            padding: 6px 40px;
+            border-radius: 80px;
+            margin: 12px 0 24px;
+        }
+
+        .topic-selector-hidden {
+            display: none;
+        }
+
+        .back-to-topics {
+            background: #f0eaf5;
+            border: none;
+            color: #2d1b3d;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid #d4c1db;
+        }
+
+        @media (max-width: 600px) {
+            .app-container { padding: 16px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .q-text { font-size: 1.2rem; }
+            .topic-grid { grid-template-columns: 1fr 1fr; }
+            .quiz-header { flex-direction: column; align-items: stretch; text-align: center; }
+            .action-row { flex-direction: column; }
+            .btn-primary, .btn-success { width: 100%; justify-content: center; }
+            h1 { font-size: 1.8rem; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+    <h1>🧮 Infinite Math Lab</h1>
+    <div class="subhead">✨ Choose a topic → 10 fresh questions every time!</div>
+
+    <!-- Topic Selection -->
+    <div id="topicSelector">
+        <div class="topic-grid">
+            <button class="topic-btn t1" data-topic="largeNumbers"><span class="emoji-big">🔢</span> Large Numbers</button>
+            <button class="topic-btn t2" data-topic="addSub"><span class="emoji-big">➕</span> Add &amp; Subtract</button>
+            <button class="topic-btn t3" data-topic="multDiv"><span class="emoji-big">✖️</span> Multiply &amp; Divide</button>
+            <button class="topic-btn t4" data-topic="factors"><span class="emoji-big">🧩</span> Factors &amp; Multiples</button>
+            <button class="topic-btn t5" data-topic="fractions"><span class="emoji-big">🍕</span> Fractions</button>
+        </div>
+    </div>
+
+    <!-- Quiz Panel -->
+    <div id="quizPanel" class="quiz-panel">
+        <div class="quiz-header">
+            <span class="q-counter" id="questionCounter">Q1 / 10</span>
+            <div class="score-badge">
+                <span>✅ <span id="correctCount">0</span></span>
+                <span>❌ <span id="wrongCount">0</span></span>
+            </div>
+            <button class="back-to-topics" id="backToTopicsBtn">🏠 Topics</button>
+        </div>
+
+        <div class="question-box">
+            <div class="q-text" id="questionText">Loading question...</div>
+        </div>
+
+        <div class="options-grid" id="optionsContainer">
+            <button class="opt-btn" data-index="0"><span class="label">A</span> <span class="opt-text"></span></button>
+            <button class="opt-btn" data-index="1"><span class="label">B</span> <span class="opt-text"></span></button>
+            <button class="opt-btn" data-index="2"><span class="label">C</span> <span class="opt-text"></span></button>
+            <button class="opt-btn" data-index="3"><span class="label">D</span> <span class="opt-text"></span></button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+            <div class="fb-title" id="feedbackTitle">✅ Correct!</div>
+            <div class="fb-explain" id="feedbackExplanation">Explanation goes here.</div>
+        </div>
+
+        <div class="action-row">
+            <button class="btn-secondary small" id="newQuizBtn">🔄 New 10 Questions</button>
+            <div class="flex-right">
+                <button class="btn-primary" id="submitBtn">✅ Check Answer</button>
+                <button class="btn-success hidden" id="nextBtn">➡️ Next Question</button>
+            </div>
+        </div>
+
+        <!-- Quiz Complete -->
+        <div id="quizComplete" class="quiz-complete hidden">
+            <h2>🎉 Quiz Finished!</h2>
+            <div class="final-score" id="finalScoreDisplay">10/10</div>
+            <button class="btn-primary" id="retryTopicBtn">🔄 Try Again (New Questions)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----- Utility Functions -----
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        // Roman numeral converter
+        function intToRoman(num) {
+            const values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+            const symbols = ["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"];
+            let roman = "";
+            for (let i = 0; i < values.length; i++) {
+                while (num >= values[i]) {
+                    roman += symbols[i];
+                    num -= values[i];
+                }
+            }
+            return roman;
+        }
+
+        function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { let t = b; b = a % b; a = t; } return a; }
+        function lcm(a, b) { if (a === 0 || b === 0) return 0; return Math.abs(a * b) / gcd(a, b); }
+
+        // ----- Question Generators -----
+        function generateLargeNumbersQuestions() {
+            const qs = [];
+            for (let i = 0; i < 10; i++) {
+                let q, opts, ans, exp;
+                const type = rand(0, 9);
+                if (type === 0) { // Place value
+                    const num = rand(1000000, 9999999);
+                    const positions = ['lakhs', 'ten-thousands', 'thousands', 'hundreds'];
+                    const pos = pickRandom(positions);
+                    let placeVal, digit;
+                    const str = num.toString();
+                    const len = str.length;
+                    let idx = -1;
+                    if (pos === 'lakhs') { idx = len - 7; if (idx < 0) idx = 0; }
+                    else if (pos === 'ten-thousands') { idx = len - 6; if (idx < 0) idx = 0; }
+                    else if (pos === 'thousands') { idx = len - 5; if (idx < 0) idx = 0; }
+                    else if (pos === 'hundreds') { idx = len - 3; if (idx < 0) idx = 0; }
+                    if (idx < 0 || idx >= len) idx = 0;
+                    digit = parseInt(str[idx]);
+                    const placeNames = { 'lakhs': 100000, 'ten-thousands': 10000, 'thousands': 1000, 'hundreds': 100 };
+                    placeVal = digit * placeNames[pos];
+                    const correct = placeVal;
+                    const wrongs = [placeVal + 1000, placeVal - 1000, digit * 100, digit * 10000, placeVal + 100, placeVal - 100];
+                    const filtered = wrongs.filter(v => v !== placeVal && v >= 0 && v < 10000000);
+                    const options = shuffleArray([placeVal, ...filtered.slice(0, 3)]);
+                    q = `What is the place value of ${digit} in ${num.toLocaleString('en-IN')}?`;
+                    ans = placeVal;
+                    opts = options;
+                    exp = `The digit ${digit} is in the ${pos} place. ${digit} × ${placeNames[pos].toLocaleString()} = ${placeVal.toLocaleString('en-IN')}.`;
+                } else if (type === 1) { // Compare
+                    const a = rand(100000, 9999999);
+                    let b = a + rand(1, 5000);
+                    if (Math.random() > 0.5) { let t = a; a = b; b = t; }
+                    q = `Compare: ${a.toLocaleString('en-IN')} ___ ${b.toLocaleString('en-IN')}`;
+                    const correctSign = a > b ? '>' : (a < b ? '<' : '=');
+                    const signs = ['>', '<', '='];
+                    const wrongs = signs.filter(s => s !== correctSign);
+                    const options = shuffleArray([correctSign, ...wrongs.slice(0, 3)]);
+                    ans = correctSign;
+                    opts = options;
+                    exp = `${a.toLocaleString('en-IN')} is ${a > b ? 'greater than' : (a < b ? 'less than' : 'equal to')} ${b.toLocaleString('en-IN')}.`;
+                } else if (type === 2) { // Rounding
+                    const num = rand(100000, 9999999);
+                    const place = pickRandom(['nearest lakh', 'nearest ten thousand', 'nearest thousand']);
+                    let ansVal;
+                    if (place === 'nearest lakh') ansVal = Math.round(num / 100000) * 100000;
+                    else if (place === 'nearest ten thousand') ansVal = Math.round(num / 10000) * 10000;
+                    else ansVal = Math.round(num / 1000) * 1000;
+                    q = `Round ${num.toLocaleString('en-IN')} to the ${place}.`;
+                    const wrongs = [ansVal + 10000, ansVal - 10000, ansVal + 1000, ansVal - 1000, ansVal + 100000, ansVal - 100000];
+                    const filtered = wrongs.filter(v => v !== ansVal && v >= 0 && v < 10000000);
+                    const options = shuffleArray([ansVal, ...filtered.slice(0, 3)]);
+                    ans = ansVal;
+                    opts = options;
+                    exp = `Rounding to ${place}: ${num.toLocaleString('en-IN')} → ${ansVal.toLocaleString('en-IN')}.`;
+                } else if (type === 3) { // Roman numerals
+                    const num = rand(10, 100);
+                    const roman = intToRoman(num);
+                    q = `What is the Roman numeral for ${num}?`;
+                    const wrongs = [intToRoman(num+1), intToRoman(num-1), intToRoman(num+5), intToRoman(num-5), intToRoman(num+10)];
+                    const filtered = wrongs.filter(v => v !== roman && v.length > 0 && v !== intToRoman(num));
+                    const options = shuffleArray([roman, ...filtered.slice(0, 3)]);
+                    ans = roman;
+                    opts = options;
+                    exp = `${num} in Roman numerals is ${roman}.`;
+                } else if (type === 4) { // Successor/Predecessor
+                    const num = rand(100000, 999999);
+                    const typeSP = pickRandom(['successor', 'predecessor']);
+                    const result = typeSP === 'successor' ? num + 1 : num - 1;
+                    q = `What is the ${typeSP} of ${num.toLocaleString('en-IN')}?`;
+                    const wrongs = [result + 1, result - 1, result + 100, result - 100];
+                    const filtered = wrongs.filter(v => v !== result && v >= 0);
+                    const options = shuffleArray([result, ...filtered.slice(0, 3)]);
+                    ans = result;
+                    opts = options;
+                    exp = `${typeSP.charAt(0).toUpperCase() + typeSP.slice(1)} means ${typeSP === 'successor' ? '+1' : '-1'}. ${num} ${typeSP === 'successor' ? '+' : '-'} 1 = ${result.toLocaleString('en-IN')}.`;
+                } else if (type === 5) { // Roman to Number
+                    const num = rand(10, 100);
+                    const roman = intToRoman(num);
+                    q = `What is the value of ${roman}?`;
+                    const wrongs = [num+1, num-1, num+5, num-5];
+                    const filtered = wrongs.filter(v => v !== num && v >= 1 && v <= 100);
+                    const options = shuffleArray([num, ...filtered.slice(0, 3)]);
+                    ans = num;
+                    opts = options;
+                    exp = `${roman} = ${num}.`;
+                } else if (type === 6) { // Arrange digits
+                    const digits = [rand(1,9), rand(0,9), rand(0,9), rand(0,9), rand(0,9), rand(0,9), rand(0,9)];
+                    const sortedAsc = [...digits].sort((a,b)=>a-b);
+                    const sortedDesc = [...digits].sort((a,b)=>b-a);
+                    let first = sortedAsc[0] === 0 ? sortedAsc[1] : sortedAsc[0];
+                    let ascDigits = [...sortedAsc];
+                    if (ascDigits[0] === 0) { ascDigits[0] = first; ascDigits[ascDigits.indexOf(first)] = 0; }
+                    const smallest = parseInt(ascDigits.join(''));
+                    const largest = parseInt(sortedDesc.join(''));
+                    q = `Using digits ${digits.join(', ')}, what is the largest 7-digit number you can make?`;
+                    const wrongs = [smallest, largest-1000, largest+1000, parseInt(shuffleArray([...digits]).join(''))];
+                    const filtered = wrongs.filter(v => v !== largest && v > 999999 && v < 10000000);
+                    const options = shuffleArray([largest, ...filtered.slice(0, 3)]);
+                    ans = largest;
+                    opts = options;
+                    exp = `Arrange digits descending: ${sortedDesc.join('')} = ${largest.toLocaleString('en-IN')}.`;
+                } else if (type === 7) { // Expanded form
+                    const parts = [];
+                    let num = 0;
+                    const places = [rand(1,9)*10000000, rand(0,9)*1000000, rand(0,9)*100000, rand(0,9)*10000, rand(0,9)*1000, rand(0,9)*100, rand(0,9)*10, rand(0,9)];
+                    for (let p of places) num += p;
+                    const partsStr = places.filter(v => v > 0).map(v => v.toLocaleString('en-IN')).join(' + ');
+                    q = `What is the standard form of: ${partsStr}?`;
+                    const wrongs = [num+1000, num-1000, num+10000, num-10000];
+                    const filtered = wrongs.filter(v => v !== num && v > 0);
+                    const options = shuffleArray([num, ...filtered.slice(0, 3)]);
+                    ans = num;
+                    opts = options;
+                    exp = `Adding the parts gives ${num.toLocaleString('en-IN')}.`;
+                } else if (type === 8) { // International to Indian
+                    const num = rand(1000000, 9999999);
+                    const indian = num.toLocaleString('en-IN');
+                    const international = num.toLocaleString('en-US');
+                    q = `How is ${international} written in the Indian number system?`;
+                    const wrongs = [indian+',000', indian.slice(0,-3), international.replace(/,/g,'')];
+                    const filtered = wrongs.filter(v => v !== indian);
+                    const options = shuffleArray([indian, ...filtered.slice(0, 3)]);
+                    ans = indian;
+                    opts = options;
+                    exp = `${international} in Indian system = ${indian}.`;
+                } else { // Word problem difference
+                    const a = rand(1000000, 8000000);
+                    const b = rand(100000, 900000);
+                    const total = a + b;
+                    q = `City A has ${a.toLocaleString('en-IN')} people and City B has ${b.toLocaleString('en-IN')} people. What is the total population?`;
+                    const wrongs = [a - b, a + b + 1000, a + b - 1000];
+                    const filtered = wrongs.filter(v => v !== total && v > 0);
+                    const options = shuffleArray([total, ...filtered.slice(0, 3)]);
+                    ans = total;
+                    opts = options;
+                    exp = `${a.toLocaleString('en-IN')} + ${b.toLocaleString('en-IN')} = ${total.toLocaleString('en-IN')}.`;
+                }
+                qs.push({ question: q, options: opts, answer: ans, explanation: exp });
+            }
+            return qs;
+        }
+
+        function generateAddSubQuestions() {
+            const qs = [];
+            for (let i = 0; i < 10; i++) {
+                let q, opts, ans, exp;
+                const type = rand(0, 8);
+                if (type === 0 || type === 1) { // Addition
+                    const a = rand(100000, 9000000);
+                    const b = rand(100000, 9000000);
+                    const result = a + b;
+                    q = `Add: ${a.toLocaleString('en-IN')} + ${b.toLocaleString('en-IN')}`;
+                    const wrongs = [result + rand(100,5000), result - rand(100,5000), a - b + 1000];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `${a.toLocaleString('en-IN')} + ${b.toLocaleString('en-IN')} = ${result.toLocaleString('en-IN')}.`;
+                } else if (type === 2 || type === 3) { // Subtraction
+                    let a = rand(200000, 9000000);
+                    let b = rand(100000, a-1);
+                    const result = a - b;
+                    q = `Subtract: ${a.toLocaleString('en-IN')} - ${b.toLocaleString('en-IN')}`;
+                    const wrongs = [result + rand(100,5000), result - rand(100,5000), a + b];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `${a.toLocaleString('en-IN')} - ${b.toLocaleString('en-IN')} = ${result.toLocaleString('en-IN')}.`;
+                } else if (type === 4) { // Missing addend
+                    const a = rand(100000, 8000000);
+                    const sum = a + rand(100000, 5000000);
+                    const missing = sum - a;
+                    q = `What number should be added to ${a.toLocaleString('en-IN')} to get ${sum.toLocaleString('en-IN')}?`;
+                    const wrongs = [missing + 1000, missing - 1000, sum + a];
+                    const filtered = wrongs.filter(v => v !== missing && v > 0);
+                    const options = shuffleArray([missing, ...filtered.slice(0,3)]);
+                    ans = missing; opts = options;
+                    exp = `${sum.toLocaleString('en-IN')} - ${a.toLocaleString('en-IN')} = ${missing.toLocaleString('en-IN')}.`;
+                } else if (type === 5) { // Profit/Loss
+                    const cp = rand(500, 9000);
+                    const sp = cp + rand(100, 3000);
+                    const profit = sp - cp;
+                    q = `A shopkeeper bought an item for ₹${cp.toLocaleString('en-IN')} and sold it for ₹${sp.toLocaleString('en-IN')}. What is the profit?`;
+                    const wrongs = [profit + 100, profit - 100, cp + sp];
+                    const filtered = wrongs.filter(v => v !== profit && v > 0);
+                    const options = shuffleArray([profit, ...filtered.slice(0,3)]);
+                    ans = profit; opts = options;
+                    exp = `Profit = SP - CP = ${sp.toLocaleString('en-IN')} - ${cp.toLocaleString('en-IN')} = ₹${profit.toLocaleString('en-IN')}.`;
+                } else if (type === 6) { // 3 number addition
+                    const a = rand(10000, 900000);
+                    const b = rand(10000, 900000);
+                    const c = rand(10000, 900000);
+                    const result = a+b+c;
+                    q = `Add: ${a.toLocaleString('en-IN')} + ${b.toLocaleString('en-IN')} + ${c.toLocaleString('en-IN')}`;
+                    const wrongs = [result+1000, result-1000, a+b-c];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `${a.toLocaleString('en-IN')} + ${b.toLocaleString('en-IN')} + ${c.toLocaleString('en-IN')} = ${result.toLocaleString('en-IN')}.`;
+                } else if (type === 7) { // Word problem distance
+                    const d1 = rand(100, 9000);
+                    const d2 = rand(100, 9000);
+                    const total = d1 + d2;
+                    q = `A train travels ${d1.toLocaleString('en-IN')} km on Monday and ${d2.toLocaleString('en-IN')} km on Tuesday. Total distance?`;
+                    const wrongs = [total+100, total-100, Math.abs(d1-d2)];
+                    const filtered = wrongs.filter(v => v !== total && v > 0);
+                    const options = shuffleArray([total, ...filtered.slice(0,3)]);
+                    ans = total; opts = options;
+                    exp = `${d1.toLocaleString('en-IN')} + ${d2.toLocaleString('en-IN')} = ${total.toLocaleString('en-IN')} km.`;
+                } else { // Subtract from 10,00,000
+                    const a = rand(100000, 900000);
+                    const total = 1000000;
+                    const result = total - a;
+                    q = `Subtract ${a.toLocaleString('en-IN')} from 10,00,000.`;
+                    const wrongs = [result + 1000, result - 1000, total + a];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `10,00,000 - ${a.toLocaleString('en-IN')} = ${result.toLocaleString('en-IN')}.`;
+                }
+                qs.push({ question: q, options: opts, answer: ans, explanation: exp });
+            }
+            return qs;
+        }
+
+        function generateMultDivQuestions() {
+            const qs = [];
+            for (let i = 0; i < 10; i++) {
+                let q, opts, ans, exp;
+                const type = rand(0, 9);
+                if (type === 0 || type === 1) { // 2-digit x 2-digit
+                    const a = rand(12, 99);
+                    const b = rand(12, 99);
+                    const result = a * b;
+                    q = `Multiply: ${a} × ${b}`;
+                    const wrongs = [result + rand(10,100), result - rand(10,100), a + b];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `${a} × ${b} = ${result}.`;
+                } else if (type === 2 || type === 3) { // 3-digit x 2-digit
+                    const a = rand(100, 999);
+                    const b = rand(12, 99);
+                    const result = a * b;
+                    q = `Multiply: ${a} × ${b}`;
+                    const wrongs = [result + 100, result - 100, a + b];
+                    const filtered = wrongs.filter(v => v !== result && v > 0);
+                    const options = shuffleArray([result, ...filtered.slice(0,3)]);
+                    ans = result; opts = options;
+                    exp = `${a} × ${b} = ${result.toLocaleString('en-IN')}.`;
+                } else if (type === 4 || type === 5) { // Division by 2-digit
+                    const divisor = rand(11, 99);
+                    const quotient = rand(10, 99);
+                    const dividend = divisor * quotient;
+                    q = `Divide: ${dividend} ÷ ${divisor}`;
+                    const wrongs = [quotient + rand(1,10), quotient - rand(1,10), divisor];
+                    const filtered = wrongs.filter(v => v !== quotient && v > 0);
+                    const options = shuffleArray([quotient, ...filtered.slice(0,3)]);
+                    ans = quotient; opts = options;
+                    exp = `${dividend} ÷ ${divisor} = ${quotient}.`;
+                } else if (type === 6) { // Average
+                    const a = rand(10, 99);
+                    const b = rand(10, 99);
+                    const c = rand(10, 99);
+                    const sum = a + b + c;
+                    const avg = Math.round(sum / 3);
+                    q = `Find the average of ${a}, ${b}, and ${c}.`;
+                    const wrongs = [avg + 1, avg - 1, sum];
+                    const filtered = wrongs.filter(v => v !== avg && v > 0);
+                    const options = shuffleArray([avg, ...filtered.slice(0,3)]);
+                    ans = avg; opts = options;
+                    exp = `Sum = ${sum}, Average = ${sum} ÷ 3 = ${avg}.`;
+                } else if (type === 7) { // Unitary method
+                    const items = rand(5, 20);
+                    const cost = rand(100, 500);
+                    const total = items * cost;
+                    q = `If 1 pen costs ₹${cost}, what is the cost of ${items} pens?`;
+                    const wrongs = [total + 50, total - 50, cost + items];
+                    const filtered = wrongs.filter(v => v !== total && v > 0);
+                    const options = shuffleArray([total, ...filtered.slice(0,3)]);
+                    ans = total; opts = options;
+                    exp = `${items} × ₹${cost} = ₹${total}.`;
+                } else if (type === 8) { // Word problem boxes
+                    const totalItems = rand(500, 5000);
+                    const boxSize = rand(12, 50);
+                    const boxes = Math.floor(totalItems / boxSize);
+                    const rem = totalItems % boxSize;
+                    q = `${totalItems} pencils are packed in boxes of ${boxSize}. How many full boxes?`;
+                    const wrongs = [boxes + 1, boxes - 1, boxes + 5];
+                    const filtered = wrongs.filter(v => v !== boxes && v >= 0);
+                    const options = shuffleArray([boxes, ...filtered.slice(0,3)]);
+                    ans = boxes; opts = options;
+                    exp = `${totalItems} ÷ ${boxSize} = ${boxes} remainder ${rem}. So ${boxes} full boxes.`;
+                } else { // Division with remainder
+                    const divisor = rand(11, 99);
+                    const quotient = rand(10, 50);
+                    const rem = rand(1, divisor-1);
+                    const dividend = divisor * quotient + rem;
+                    q = `Divide: ${dividend} ÷ ${divisor}`;
+                    const wrongs = [quotient + 1, quotient - 1, divisor];
+                    const filtered = wrongs.filter(v => v !== quotient && v > 0);
+                    const options = shuffleArray([quotient, ...filtered.slice(0,3)]);
+                    ans = quotient;
+                    opts = options;
+                    exp = `${dividend} ÷ ${divisor} gives quotient ${quotient} and remainder ${rem}.`;
+                }
+                qs.push({ question: q, options: opts, answer: ans, explanation: exp });
+            }
+            return qs;
+        }
+
+        function generateFactorsQuestions() {
+            const qs = [];
+            for (let i = 0; i < 10; i++) {
+                let q, opts, ans, exp;
+                const type = rand(0, 9);
+                if (type === 0) { // Divisibility
+                    const num = rand(100, 999);
+                    const divisors = [2,3,5,10];
+                    const div = pickRandom(divisors);
+                    const isDiv = (num % div === 0);
+                    const correct = isDiv ? 'Yes' : 'No';
+                    q = `Is ${num} divisible by ${div}?`;
+                    const options = shuffleArray(['Yes', 'No', 'Maybe']);
+                    ans = correct; opts = options;
+                    exp = `${num} ÷ ${div} = ${Math.floor(num/div)}${isDiv ? '' : ' with remainder'}. So ${correct}.`;
+                } else if (type === 1) { // Prime or composite
+                    const num = rand(2, 100);
+                    let isPrime = true;
+                    for (let d = 2; d <= Math.sqrt(num); d++) { if (num % d === 0) { isPrime = false; break; } }
+                    const correct = isPrime ? 'Prime' : 'Composite';
+                    q = `Is ${num} Prime or Composite?`;
+                    const options = shuffleArray(['Prime', 'Composite', 'Neither']);
+                    ans = correct; opts = options;
+                    exp = `${num} is ${correct} because it has ${isPrime ? 'exactly 2 factors' : 'more than 2 factors'}.`;
+                } else if (type === 2) { // Factors
+                    const num = rand(12, 80);
+                    const factors = [];
+                    for (let f = 1; f <= num; f++) if (num % f === 0) factors.push(f);
+                    const correct = factors.slice(0, 4).join(', ');
+                    q = `Which of these is a factor of ${num}?`;
+                    const fake = [rand(1, num-1), rand(1, num-1), rand(1, num-1)];
+                    const real = pickRandom(factors);
+                    const options = shuffleArray([real, ...fake.slice(0,3)]);
+                    ans = real; opts = options;
+                    exp = `${real} divides ${num} evenly (${num} ÷ ${real} = ${num/real}), so it is a factor.`;
+                } else if (type === 3) { // Multiples
+                    const num = rand(2, 12);
+                    const mult = num * rand(1, 10);
+                    q = `Which is a multiple of ${num}?`;
+                    const wrongs = [num*rand(1,10)+1, num*rand(1,10)+2, num*rand(1,10)+3];
+                    const options = shuffleArray([mult, ...wrongs.slice(0,3)]);
+                    ans = mult; opts = options;
+                    exp = `${mult} ÷ ${num} = ${mult/num}, so it is a multiple.`;
+                } else if (type === 4) { // HCF
+                    let a = rand(12, 60);
+                    let b = rand(12, 60);
+                    const hcf = gcd(a, b);
+                    q = `Find the HCF of ${a} and ${b}.`;
+                    const wrongs = [hcf + 1, hcf + 2, lcm(a, b)];
+                    const filtered = wrongs.filter(v => v !== hcf && v > 0);
+                    const options = shuffleArray([hcf, ...filtered.slice(0,3)]);
+                    ans = hcf; opts = options;
+                    exp = `HCF of ${a} and ${b} = ${hcf}.`;
+                } else if (type === 5) { // LCM
+                    let a = rand(2, 20);
+                    let b = rand(2, 20);
+                    const l = lcm(a, b);
+                    q = `Find the LCM of ${a} and ${b}.`;
+                    const wrongs = [l + 1, l + 2, gcd(a, b)];
+                    const filtered = wrongs.filter(v => v !== l && v > 0);
+                    const options = shuffleArray([l, ...filtered.slice(0,3)]);
+                    ans = l; opts = options;
+                    exp = `LCM of ${a} and ${b} = ${l}.`;
+                } else if (type === 6) { // Word problem HCF
+                    const a = rand(24, 120);
+                    const b = rand(24, 120);
+                    const h = gcd(a, b);
+                    q = `Two ribbons are ${a}cm and ${b}cm long. They are cut into equal pieces of max length. What is that length?`;
+                    const wrongs = [h + 2, h + 5, h - 1];
+                    const filtered = wrongs.filter(v => v !== h && v > 0);
+                    const options = shuffleArray([h, ...filtered.slice(0,3)]);
+                    ans = h; opts = options;
+                    exp = `HCF of ${a} and ${b} = ${h} cm.`;
+                } else if (type === 7) { // Word problem LCM
+                    const a = rand(2, 10);
+                    const b = rand(2, 10);
+                    const l = lcm(a, b);
+                    q = `Two bells ring every ${a} and ${b} minutes. When will they ring together again? (LCM)`;
+                    const wrongs = [l + 1, l + 2, gcd(a, b)];
+                    const filtered = wrongs.filter(v => v !== l && v > 0);
+                    const options = shuffleArray([l, ...filtered.slice(0,3)]);
+                    ans = l; opts = options;
+                    exp = `LCM of ${a} and ${b} = ${l} minutes.`;
+                } else if (type === 8) { // Divisible by 3
+                    const digits = [rand(1,9), rand(0,9), rand(0,9)];
+                    let num = parseInt(digits.join(''));
+                    const sum = digits.reduce((a,b)=>a+b,0);
+                    const correct = (sum % 3 === 0);
+                    q = `Is ${num} divisible by 3?`;
+                    const options = shuffleArray(['Yes', 'No', 'Maybe']);
+                    ans = correct ? 'Yes' : 'No';
+                    opts = options;
+                    exp = `Sum of digits = ${sum}. ${sum} is ${sum%3===0 ? '' : 'not '}divisible by 3.`;
+                } else { // Co-prime
+                    let a = rand(2, 20);
+                    let b = rand(2, 20);
+                    const g = gcd(a, b);
+                    const correct = g === 1 ? 'Yes' : 'No';
+                    q = `Are ${a} and ${b} co-prime?`;
+                    const options = shuffleArray(['Yes', 'No', 'Maybe']);
+                    ans = correct; opts = options;
+                    exp = `HCF(${a}, ${b}) = ${g}. So ${correct}.`;
+                }
+                qs.push({ question: q, options: opts, answer: ans, explanation: exp });
+            }
+            return qs;
+        }
+
+        function generateFractionsQuestions() {
+            const qs = [];
+            for (let i = 0; i < 10; i++) {
+                let q, opts, ans, exp;
+                const type = rand(0, 9);
+                if (type === 0) { // Type of fraction
+                    const n = rand(3, 9);
+                    const d = rand(2, 8);
+                    const frac = n + '/' + d;
+                    const isImp = n > d;
+                    const correct = isImp ? 'Improper' : 'Proper';
+                    q = `What type of fraction is ${frac}?`;
+                    const options = shuffleArray(['Proper', 'Improper', 'Mixed']);
+                    ans = correct; opts = options;
+                    exp = `Since numerator (${n}) is ${isImp ? 'greater than' : 'less than'} denominator (${d}), it is ${correct}.`;
+                } else if (type === 1) { // Equivalent
+                    const n = rand(1, 7);
+                    const d = rand(2, 9);
+                    const mult = rand(2, 5);
+                    const en = n * mult;
+                    const ed = d * mult;
+                    q = `Which fraction is equivalent to ${n}/${d}?`;
+                    const wrongs = [n+1+'/'+d, n+'/'+(d+1), en-1+'/'+ed];
+                    const options = shuffleArray([`${en}/${ed}`, ...wrongs.slice(0,3)]);
+                    ans = `${en}/${ed}`; opts = options;
+                    exp = `${n}/${d} = ${n}×${mult} / ${d}×${mult} = ${en}/${ed}.`;
+                } else if (type === 2) { // Lowest terms
+                    let n = rand(2, 12);
+                    let d = rand(2, 12);
+                    const g = gcd(n, d);
+                    const sn = n/g;
+                    const sd = d/g;
+                    q = `Reduce ${n}/${d} to lowest terms.`;
+                    const wrongs = [n+'/'+(d/g+1), (n/g+1)+'/'+d, n+'/'+d];
+                    const options = shuffleArray([`${sn}/${sd}`, ...wrongs.slice(0,3)]);
+                    ans = `${sn}/${sd}`; opts = options;
+                    exp = `HCF of ${n} and ${d} is ${g}. ${n/g}/${d/g} = ${sn}/${sd}.`;
+                } else if (type === 3) { // Compare
+                    let n1 = rand(1, 9), d1 = rand(2, 10);
+                    let n2 = rand(1, 9), d2 = rand(2, 10);
+                    const val1 = n1/d1, val2 = n2/d2;
+                    const sign = val1 > val2 ? '>' : (val1 < val2 ? '<' : '=');
+                    q = `Compare: ${n1}/${d1} ___ ${n2}/${d2}`;
+                    const options = shuffleArray(['>', '<', '=']);
+                    ans = sign; opts = options;
+                    exp = `${n1}/${d1} = ${val1.toFixed(2)}, ${n2}/${d2} = ${val2.toFixed(2)}. So ${sign}.`;
+                } else if (type === 4) { // Add like
+                    const d = rand(2, 10);
+                    let n1 = rand(1, d-1);
+                    let n2 = rand(1, d-1);
+                    if (n1 + n2 >= d) { n1 = rand(1, Math.floor(d/2)); n2 = rand(1, Math.floor(d/2)); }
+                    const sn = n1 + n2;
+                    q = `Add: ${n1}/${d} + ${n2}/${d}`;
+                    const wrongs = [n1+n2+'/'+(d+1), (n1+n2+1)+'/'+d, n1+'/'+d];
+                    const options = shuffleArray([`${sn}/${d}`, ...wrongs.slice(0,3)]);
+                    ans = `${sn}/${d}`; opts = options;
+                    exp = `Keep denominator same: ${n1} + ${n2} = ${sn} → ${sn}/${d}.`;
+                } else if (type === 5) { // Subtract like
+                    const d = rand(3, 10);
+                    let n1 = rand(2, d-1);
+                    let n2 = rand(1, n1-1);
+                    if (n1 <= n2) { let t = n1; n1 = n2+1; n2 = t; }
+                    const sn = n1 - n2;
+                    q = `Subtract: ${n1}/${d} - ${n2}/${d}`;
+                    const wrongs = [sn+1+'/'+d, sn+'/'+(d+1), n1+'/'+d];
+                    const options = shuffleArray([`${sn}/${d}`, ...wrongs.slice(0,3)]);
+                    ans = `${sn}/${d}`; opts = options;
+                    exp = `Keep denominator same: ${n1} - ${n2} = ${sn} → ${sn}/${d}.`;
+                } else if (type === 6) { // Multiply
+                    const n1 = rand(1, 8), d1 = rand(2, 9);
+                    const n2 = rand(1, 8), d2 = rand(2, 9);
+                    const pn = n1 * n2, pd = d1 * d2;
+                    q = `Multiply: ${n1}/${d1} × ${n2}/${d2}`;
+                    const wrongs = [pn+1+'/'+pd, pn+'/'+(pd+1), n1+'/'+d1];
+                    const options = shuffleArray([`${pn}/${pd}`, ...wrongs.slice(0,3)]);
+                    ans = `${pn}/${pd}`; opts = options;
+                    exp = `Multiply numerators and denominators: ${n1}×${n2} = ${pn}, ${d1}×${d2} = ${pd} → ${pn}/${pd}.`;
+                } else if (type === 7) { // Reciprocal
+                    const n = rand(1, 9);
+                    const d = rand(2, 10);
+                    q = `What is the reciprocal of ${n}/${d}?`;
+                    const wrongs = [n+1+'/'+d, n+'/'+(d+1), n+'/'+d];
+                    const options = shuffleArray([`${d}/${n}`, ...wrongs.slice(0,3)]);
+                    ans = `${d}/${n}`; opts = options;
+                    exp = `Reciprocal means swapping numerator and denominator: ${d}/${n}.`;
+                } else if (type === 8) { // Divide
+                    const n1 = rand(1, 6), d1 = rand(2, 8);
+                    const n2 = rand(1, 5), d2 = rand(2, 8);
+                    const pn = n1 * d2, pd = d1 * n2;
+                    q = `Divide: ${n1}/${d1} ÷ ${n2}/${d2}`;
+                    const wrongs = [n1+'/'+d1, pn+1+'/'+pd, pn+'/'+(pd+1)];
+                    const options = shuffleArray([`${pn}/${pd}`, ...wrongs.slice(0,3)]);
+                    ans = `${pn}/${pd}`; opts = options;
+                    exp = `Invert the second fraction and multiply: ${n1}/${d1} × ${d2}/${n2} = ${pn}/${pd}.`;
+                } else { // Word problem
+                    const total = rand(2, 10);
+                    const eaten = rand(1, total-1);
+                    q = `A pizza has ${total} slices. You eat ${eaten}. What fraction of the pizza is left?`;
+                    const left = total - eaten;
+                    const correct = `${left}/${total}`;
+                    const wrongs = [`${eaten}/${total}`, `${left+1}/${total}`, `${left}/${total+1}`];
+                    const options = shuffleArray([correct, ...wrongs.slice(0,3)]);
+                    ans = correct; opts = options;
+                    exp = `Total = ${total}, eaten = ${eaten}, left = ${left} → ${left}/${total}.`;
+                }
+                qs.push({ question: q, options: opts, answer: ans, explanation: exp });
+            }
+            return qs;
+        }
+
+        // ----- App State -----
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let correctTotal = 0;
+        let wrongTotal = 0;
+        let isAnswered = false;
+        let currentTopic = '';
+
+        const topicSelector = document.getElementById('topicSelector');
+        const quizPanel = document.getElementById('quizPanel');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const optBtns = optionsContainer.querySelectorAll('.opt-btn');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const feedbackExplanation = document.getElementById('feedbackExplanation');
+        const submitBtn = document.getElementById('submitBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const newQuizBtn = document.getElementById('newQuizBtn');
+        const backBtn = document.getElementById('backToTopicsBtn');
+        const retryBtn = document.getElementById('retryTopicBtn');
+        const questionCounter = document.getElementById('questionCounter');
+        const correctCount = document.getElementById('correctCount');
+        const wrongCount = document.getElementById('wrongCount');
+        const quizComplete = document.getElementById('quizComplete');
+        const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+
+        const generators = {
+            largeNumbers: generateLargeNumbersQuestions,
+            addSub: generateAddSubQuestions,
+            multDiv: generateMultDivQuestions,
+            factors: generateFactorsQuestions,
+            fractions: generateFractionsQuestions
+        };
+
+        function renderQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                showComplete();
+                return;
+            }
+            const qData = currentQuestions[currentIndex];
+            questionText.textContent = qData.question;
+            const optSpans = optionsContainer.querySelectorAll('.opt-text');
+            optBtns.forEach((btn, idx) => {
+                btn.disabled = false;
+                btn.className = 'opt-btn';
+                const span = btn.querySelector('.opt-text');
+                span.textContent = qData.options[idx] !== undefined ? qData.options[idx] : '---';
+                btn.dataset.correct = (qData.options[idx] === qData.answer) ? 'true' : 'false';
+            });
+            feedbackBox.classList.remove('show');
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            isAnswered = false;
+            questionCounter.textContent = `Q${currentIndex+1} / ${currentQuestions.length}`;
+            quizComplete.classList.add('hidden');
+            submitBtn.disabled = false;
+        }
+
+        function showComplete() {
+            quizComplete.classList.remove('hidden');
+            questionCounter.textContent = `🎯 Done!`;
+            const total = correctTotal + wrongTotal;
+            finalScoreDisplay.textContent = `${correctTotal} / ${total}`;
+            submitBtn.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            feedbackBox.classList.remove('show');
+            optionsContainer.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        }
+
+        function resetQuiz(topic) {
+            currentTopic = topic;
+            currentQuestions = generators[topic]();
+            currentIndex = 0;
+            correctTotal = 0;
+            wrongTotal = 0;
+            isAnswered = false;
+            correctCount.textContent = '0';
+            wrongCount.textContent = '0';
+            quizComplete.classList.add('hidden');
+            renderQuestion();
+            topicSelector.classList.add('hidden');
+            quizPanel.classList.add('active');
+        }
+
+        function handleOptionClick(e) {
+            if (isAnswered) return;
+            const btn = e.currentTarget;
+            if (btn.disabled) return;
+            const selected = btn.querySelector('.opt-text').textContent;
+            const qData = currentQuestions[currentIndex];
+            const isCorrect = (selected === qData.answer);
+            if (isCorrect) correctTotal++;
+            else wrongTotal++;
+            correctCount.textContent = correctTotal;
+            wrongCount.textContent = wrongTotal;
+            // Highlight correct/wrong
+            optBtns.forEach(b => {
+                b.disabled = true;
+                const txt = b.querySelector('.opt-text').textContent;
+                if (txt === qData.answer) b.classList.add('show-correct');
+                if (txt === selected && !isCorrect) b.classList.add('wrong');
+                if (txt === selected && isCorrect) b.classList.add('correct');
+            });
+            // Feedback
+            feedbackTitle.innerHTML = isCorrect ? '✅ Perfect!' : '❌ Oops!';
+            feedbackExplanation.textContent = qData.explanation;
+            feedbackBox.classList.add('show');
+            submitBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            isAnswered = true;
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showComplete();
+            }
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.topic-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const topic = e.currentTarget.dataset.topic;
+                resetQuiz(topic);
+            });
+        });
+
+        optBtns.forEach(btn => btn.addEventListener('click', handleOptionClick));
+
+        submitBtn.addEventListener('click', () => {
+            // If no answer selected, pick first? Better to alert or do nothing.
+            if (!isAnswered) {
+                // Check if any is selected? We'll just trigger the first option if none selected.
+                // But our logic only allows clicking options, so we need to ensure they clicked one.
+                // For UX, if they click submit without selecting, we highlight nothing.
+                // Actually, they must click an option. We'll just alert.
+                alert('👆 Please click on an answer option first!');
+            }
+        });
+
+        nextBtn.addEventListener('click', nextQuestion);
+
+        newQuizBtn.addEventListener('click', () => {
+            if (currentTopic) resetQuiz(currentTopic);
+        });
+
+        retryBtn.addEventListener('click', () => {
+            if (currentTopic) resetQuiz(currentTopic);
+        });
+
+        backBtn.addEventListener('click', () => {
+            quizPanel.classList.remove('active');
+            topicSelector.classList.remove('hidden');
+            quizComplete.classList.add('hidden');
+        });
+
+        // Initial state: show topic selector
+        quizPanel.classList.remove('active');
+        topicSelector.classList.remove('hidden');
+
+        console.log('🌟 Infinite Math Lab ready! Select a topic to start.');
+    })();
+</script>
+</body>
+</html>
